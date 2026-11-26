@@ -17,8 +17,8 @@ incremental scans with `enabled_modules` = `nuclei-router`, `cybercover_port_sca
 conventions to tell them apart.
 
 Clone this repository as `cybercover_reports` inside the Artemis directory (next
-to Artemis' `docker-compose.yaml`) and start Artemis at the pinned image as described in the
-`cybercover_incremental` README ("Starting Artemis"). Do not use Artemis' `./scripts/start`:
+to Artemis' `docker-compose.yaml`) and start Artemis with
+[cybercover_ops](https://github.com/allanjelly/cybercover_ops) (`./ops start`). Do not use Artemis' `./scripts/start`:
 production mode pulls `certpl/artemis:latest` (an uncontrolled upgrade), and development mode builds an
 unpinned image, mounts the Artemis checkout over `/opt` and publishes PostgreSQL on all interfaces.
 This service's code is mounted read-only from this checkout; after a change, run
