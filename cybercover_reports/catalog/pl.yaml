@@ -2,38 +2,38 @@ report_types:
   misconfigured_email:
     area: domain
     title: Nieprawidłowa konfiguracja zabezpieczeń poczty
-    description: Wykryto problem z konfiguracją zabezpieczeń poczty elektronicznej dla domeny.
-    business_risk: Oszuści mogą łatwiej podszywać się pod firmę lub jej wiadomości mogą nie docierać do odbiorców.
-    recommendation: Poproś administratora poczty o sprawdzenie szczegółów i poprawienie konfiguracji.
+    description: Wykryto problem z konfiguracją zabezpieczeń poczty elektronicznej Twojej domeny.
+    business_risk: Oszuści mogą podszywać się pod Twoją firmę, wysyłać wiadomości w Twoim imieniu, a Twoje wiadomości mogą nie docierać do odbiorców.
+    recommendation: Poproś administratora poczty o sprawdzenie szczegółów technicznychi poprawienie konfiguracji.
   open_port_remote_desktop:
     area: network
     title: Dostęp zdalny widoczny w internecie
     description: Usługa zdalnego dostępu jest dostępna z internetu.
-    business_risk: Osoba nieuprawniona może próbować uzyskać dostęp do komputera lub sieci firmy.
+    business_risk: Hakerzy mogą próbować uzyskać dostęp do komputera lub sieci firmy.
     recommendation: Poproś administratora o ograniczenie dostępu i włączenie dodatkowego uwierzytelniania.
   open_port_database:
-    area: network
+    area: applications
     title: Baza danych dostępna z internetu
-    description: Wykryto publicznie dostępną usługę bazy danych.
-    business_risk: Nieuprawniona osoba może próbować uzyskać dostęp do danych firmy.
-    recommendation: Poproś administratora o ograniczenie dostępu do zaufanych systemów.
+    description: Wykryto publicznie dostępną bazę danych.
+    business_risk: Hakerzy mogą próbować włamać się do Twojej bazy danych, skopiować ją lub usunąć ją.
+    recommendation: Poproś administratora o ograniczenie dostępu do bazy danych.
   open_port_smb:
     area: network
     title: Usługa udostępniania plików dostępna z internetu
-    description: Usługa udostępniania zasobów sieciowych jest dostępna z internetu.
-    business_risk: Osoba nieuprawniona może próbować uzyskać dostęp do plików firmowych.
+    description: Usługa udostępniania Twoich katalogów sieciowych jest dostępna z internetu.
+    business_risk: Hakerzy mogą próbować uzyskać dostęp do plików firmowych.
     recommendation: Poproś administratora o ograniczenie dostępu do sieci firmowej.
   open_port_telnet:
     area: network
     title: Niezabezpieczony dostęp zdalny
     description: Wykryto usługę zdalnego dostępu, która może przesyłać dane bez szyfrowania.
-    business_risk: Hasła i dane mogą zostać przechwycone, a dostęp do systemu przejęty.
+    business_risk: Hasła i dane mogą zostać podsłuchanestęp do systemu przejęty.
     recommendation: Poproś administratora o wyłączenie Telnetu i używanie bezpieczniejszego dostępu.
   directory_index:
     area: files
     title: Publiczna lista plików na stronie
-    description: Serwer może pokazywać odwiedzającym zawartość katalogu.
-    business_risk: Osoby postronne mogą znaleźć pliki, które nie powinny być publiczne.
+    description: Twój serwer umożliwia pokazywanie odwiedzającym zawartości swoich katalogów.
+    business_risk: Osoby postronne mogą odczytać pliki, które nie powinny być publiczne.
     recommendation: Poproś administratora o sprawdzenie plików i wyłączenie listowania katalogów.
   zone_transfer_possible:
     area: domain
@@ -44,38 +44,38 @@ report_types:
   old_wordpress:
     area: applications
     title: Nieaktualna wersja WordPressa
-    description: Wykryto wersję WordPressa wymagającą sprawdzenia aktualizacji.
-    business_risk: Brak aktualizacji może z czasem narazić stronę na znane problemy bezpieczeństwa.
+    description: Wykryto wersję WordPressa wymagającą aktualizacji.
+    business_risk: Brak aktualizacji aplikacji naraża firmę na ryzyko. Hakerzy mogą włąmać się na serwer korzystająć ze znanych błędów w starszych wersjach WordPressa.
     recommendation: Poproś administratora o sprawdzenie aktualizacji i konfiguracji automatycznych aktualizacji.
   wordpress_outdated_plugin_theme:
     area: applications
     title: Nieaktualna wtyczka lub motyw WordPressa
-    description: Wykryto wtyczkę lub motyw, dla których może być dostępna aktualizacja.
-    business_risk: Znane błędy mogą umożliwić atak na stronę lub dostęp do jej danych.
+    description: Wykryto plugin lub motyw WordPressa, dla których dostępna jest aktualizacja.
+    business_risk: Korzystanie ze starych wersji oprogramowania naraża firmę na ryzyko. Hakerzy mogą wykorzystać znane błędy do atakowania strony lub uzyskania dostępu do jej danych.
     recommendation: Poproś administratora o weryfikację i aktualizację wskazanego składnika.
   expired_ssl_certificate:
     area: domain
     title: Wygasły certyfikat
-    description: Certyfikat zabezpieczający połączenie wygasł.
-    business_risk: Klienci mogą widzieć ostrzeżenia i nie móc bezpiecznie korzystać z usługi.
+    description: Certyfikat zabezpieczający wygasł.
+    business_risk: Twoi Klienci nie mogą bezpiecznie korzystać z usługi i/lub widzą ostrzeżenia, że strona jest niebezpieczna.
     recommendation: Poproś administratora o odnowienie i zainstalowanie certyfikatu.
   weak_admin_credentials:
     area: passwords
     title: Słabe dane logowania administratora
-    description: Wykryto możliwość zalogowania się do panelu przy użyciu słabych danych.
+    description: Wykryto możliwość zalogowania się do panelu administracyjnego przy użyciu słabego hasła.
     business_risk: Osoba nieuprawniona może przejąć kontrolę nad usługą lub uzyskać dostęp do danych.
     recommendation: Niezwłocznie zmień dane logowania i ogranicz dostęp do panelu.
   exposed_version_control_folder:
     area: files
     title: Publicznie dostępne pliki projektu
     description: Wykryto dostępny z internetu katalog zarządzania kodem strony.
-    business_risk: Osoby postronne mogą poznać kod lub informacje ułatwiające atak.
+    business_risk: Osoby postronne mogą poznać kod Twojej stronylub informacje ułatwiające atak.
     recommendation: Poproś administratora o zablokowanie dostępu i sprawdzenie ujawnionych danych.
   missing_security_headers:
     area: applications
     title: Brak części zabezpieczeń przeglądarki
-    description: Strona nie przekazuje części zalecanych ustawień bezpieczeństwa.
-    business_risk: Niektóre rodzaje ataków na użytkowników strony mogą być łatwiejsze.
+    description: Twoja strona nie przekazuje części zalecanych ustawień bezpieczeństwa.
+    business_risk: Niektóre rodzaje ataków na użytkowników Twojej strony mogą być łatwiejsze.
     recommendation: Poproś administratora strony o sprawdzenie ustawień bezpieczeństwa serwera.
   exposed_password_file: &exposed_credentials
     area: passwords
@@ -105,15 +105,15 @@ report_types:
   command_injection: &code_execution
     area: applications
     title: Możliwe wykonanie nieautoryzowanych poleceń
-    description: Wykryto podatność, która może pozwolić osobie postronnej na wykonanie poleceń w systemie.
-    business_risk: Atakujący może uzyskać dostęp do danych lub zakłócić działanie usługi.
+    description: Wykryto podatność, która może pozwolić hakerom na wykonanie poleceń w Twoim systemie.
+    business_risk: Atakujący może uzyskać dostęp do danych, usunąć je, zmienić lub zakłócić działanie usługi.
     recommendation: Pilnie przekaż wynik administratorowi, aby zweryfikował i usunął podatność.
   rce_vulnerability: *code_execution
   sql_injection:core: &injection
     area: applications
-    title: Niebezpieczna obsługa danych na stronie
-    description: Wykryto podatność w sposobie przetwarzania danych przez aplikację.
-    business_risk: Atakujący może uzyskać dostęp do informacji lub zmienić działanie usługi.
+    title: Niebezpieczna obsługa bazy danych na stronie
+    description: Wykryto podatność w sposobie przekazywania danych przez aplikację do bazy danych.
+    business_risk: Atakujący może uzyskać dostęp do Twojej bazy danych, przejąć ją, zmienić lub zablokować dostęp do niej.
     recommendation: Pilnie przekaż wynik administratorowi lub dostawcy aplikacji do naprawy.
   orm_injection: *injection
   sql_injection: *injection
@@ -127,7 +127,7 @@ report_types:
     area: applications
     title: Możliwy dostęp do plików serwera
     description: Wykryto podatność, która może pozwalać na odczyt plików przez aplikację.
-    business_risk: Osoba postronna może uzyskać dostęp do danych lub informacji o konfiguracji.
+    business_risk: Osoba postronna może uzyskać dostęp do danych lub informacji o konfiguracji Twojej strony lub serwera.
     recommendation: Pilnie poproś dostawcę aplikacji o weryfikację i naprawę.
   exposed_database_with_easy_password: &weak_login
     area: passwords
@@ -145,7 +145,7 @@ report_types:
   ssh_known_bad_key:
     area: network
     title: Niebezpieczny klucz dostępu
-    description: Wykryto znany niebezpieczny klucz używany do zabezpieczenia usługi SSH.
+    description: Wykryto znany i niebezpieczny klucz używany do zabezpieczenia usługi SSH.
     business_risk: Bezpieczeństwo dostępu do systemu może być osłabione.
     recommendation: Poproś administratora o wymianę wskazanego klucza i sprawdzenie konfiguracji.
   writable_ftp:
@@ -164,7 +164,7 @@ report_types:
     area: applications
     title: Wtyczka WordPressa może nie być wspierana
     description: Wykryto wtyczkę, która została wycofana z katalogu WordPressa.
-    business_risk: Problemy bezpieczeństwa we wtyczce mogą nie otrzymywać poprawek.
+    business_risk: Problemy bezpieczeństwa w Twojej wtyczce mogą nie otrzymywać poprawek.
     recommendation: Poproś administratora o ocenę wtyczki i rozważenie jej usunięcia lub zastąpienia.
   old_drupal: &old_cms
     area: applications
@@ -179,7 +179,7 @@ report_types:
   technology_cve_found:
     area: applications
     title: Możliwa podatność wykrytej technologii
-    description: Wersja wykrytej technologii może być powiązana ze znaną podatnością.
+    description: Wersja wykorzystywanej przez Twoją firmę technologii może być powiązana ze znaną podatnością.
     business_risk: Podatność może ułatwiać atak lub zakłócenie działania usługi.
     recommendation: Poproś administratora o potwierdzenie wersji i zastosowanie dostępnych poprawek.
   dangling_dns_record:
@@ -254,6 +254,347 @@ nuclei:
     description: Do panelu Grafana (narzędzia do wykresów i monitoringu) można zalogować się jako administrator przy użyciu fabrycznego loginu i hasła (admin/admin).
     business_risk: Każdy w internecie może przejąć panel, zobaczyć dane z monitorowanych systemów firmy, zmienić konfigurację lub wykorzystać zapisane w Grafanie hasła do baz danych i innych usług.
     recommendation: Natychmiast zmień hasło administratora Grafany na silne i unikalne, sprawdź listę kont i źródeł danych, a dostęp do panelu ogranicz do sieci firmowej lub VPN.
+
+  # ---- Draft texts for frequently exploited templates (2026-11-13). Facts come from each template's
+  # info block (nuclei-templates v10.5.2); "aktywnie wykorzystywana" only for CISA KEV entries.
+  # Entries sharing a text use YAML aliases (&name / *name). Review before showing to customers.
+  # http/cves/2018/CVE-2018-13379.yaml (critical; CISA KEV, ransomware) Fortinet FortiOS - Credentials Disclosure
+  # https://fortiguard.com/advisory/FG-IR-18-384
+  CVE-2018-13379:
+    area: passwords
+    title: Wyciek haseł VPN z urządzenia Fortinet (FortiGate)
+    description: Portal SSL VPN urządzenia Fortinet ma znaną, aktywnie wykorzystywaną podatność, która pozwala każdemu z internetu pobrać z urządzenia pliki z danymi logowania użytkowników VPN.
+    business_risk: Przestępcy, w tym grupy ransomware, masowo zbierają w ten sposób loginy i hasła, aby wejść do sieci firmy przez VPN jak zwykły pracownik.
+    recommendation: Pilnie zaktualizuj oprogramowanie FortiOS, zmień hasła wszystkich użytkowników VPN, włącz uwierzytelnianie dwuskładnikowe i poproś administratora o sprawdzenie, czy nikt obcy nie logował się do sieci.
+  # http/cves/2022/CVE-2022-40684.yaml (critical; CISA KEV, ransomware) Fortinet - Authentication Bypass
+  # https://github.com/horizon3ai/CVE-2022-40684/blob/master/CVE-2022-40684.py
+  CVE-2022-40684: &fortinet_auth_bypass
+    area: network
+    title: Przejęcie panelu administracyjnego urządzenia Fortinet
+    description: Urządzenie Fortinet (FortiGate lub FortiProxy) ma znaną, aktywnie wykorzystywaną podatność, która pozwala ominąć logowanie do panelu administracyjnego.
+    business_risk: Atakujący może przejąć zaporę sieciową, zmienić jej ustawienia, utworzyć własne konta i uzyskać dostęp do całej sieci firmy.
+    recommendation: Pilnie zaktualizuj oprogramowanie urządzenia zgodnie z zaleceniami Fortinet, wyłącz dostęp do panelu administracyjnego z internetu i poproś administratora o sprawdzenie kont oraz konfiguracji pod kątem zmian wprowadzonych przez obcych.
+  # http/cves/2024/CVE-2024-55591.yaml (critical; CISA KEV, ransomware) Fortinet - Authentication Bypass
+  # https://nvd.nist.gov/vuln/detail/cve-2024-55591
+  CVE-2024-55591: *fortinet_auth_bypass
+  # http/cves/2025/CVE-2025-64446.yaml (critical; CISA KEV) FortiWeb - Authentication Bypass
+  # https://nvd.nist.gov/vuln/detail/CVE-2025-64446
+  CVE-2025-64446:
+    area: network
+    title: Przejęcie zapory aplikacji FortiWeb
+    description: Urządzenie FortiWeb (zapora chroniąca strony internetowe) ma znaną, aktywnie wykorzystywaną podatność, która pozwala wykonywać polecenia administracyjne bez logowania.
+    business_risk: Atakujący może przejąć urządzenie, wyłączyć ochronę stron firmy i wykorzystać je do dalszego ataku na sieć.
+    recommendation: Pilnie zaktualizuj oprogramowanie FortiWeb do najnowszej wersji, ogranicz dostęp do panelu zarządzania z internetu i sprawdź, czy nie utworzono nieznanych kont administratorów.
+  # http/cves/2024/CVE-2024-53704.yaml (critical; CISA KEV, ransomware) SSL VPN Session Hijacking
+  # https://bishopfox.com/blog/sonicwall-cve-2024-53704-ssl-vpn-session-hijacking
+  CVE-2024-53704:
+    area: network
+    title: Przejmowanie sesji VPN na urządzeniu SonicWall
+    description: Usługa SSL VPN urządzenia SonicWall ma znaną, aktywnie wykorzystywaną podatność, która pozwala ominąć logowanie i przejąć sesję zalogowanego użytkownika VPN.
+    business_risk: "Atakujący może wejść do sieci firmy przez VPN bez znajomości hasła - tak rozpoczyna się wiele ataków ransomware."
+    recommendation: "Pilnie zaktualizuj oprogramowanie urządzenia SonicWall zgodnie z zaleceniem producenta (SNWLID-2025-0003), zakończ aktywne sesje VPN i poproś administratora o sprawdzenie logów połączeń."
+  # http/cves/2021/CVE-2021-20038.yaml (critical; CISA KEV, ransomware) SonicWall SMA100 Stack - Buffer Overflow/Remote Code Execution
+  # https://nvd.nist.gov/vuln/detail/CVE-2021-20038
+  CVE-2021-20038:
+    area: network
+    title: Przejęcie bramy zdalnego dostępu SonicWall SMA
+    description: Brama zdalnego dostępu SonicWall SMA 100 ma znaną, aktywnie wykorzystywaną podatność, która pozwala uruchomić na urządzeniu dowolny kod bez logowania.
+    business_risk: Atakujący może przejąć urządzenie, przez które pracownicy łączą się z siecią firmy, i wykorzystać je do kradzieży danych lub ataku ransomware.
+    recommendation: Pilnie zaktualizuj oprogramowanie urządzenia SonicWall i poproś administratora o sprawdzenie, czy urządzenie nie zostało już przejęte.
+  # http/cves/2022/CVE-2022-30525.yaml (critical; CISA KEV) Zyxel Firewall - OS Command Injection
+  # https://www.rapid7.com/blog/post/2022/05/12/cve-2022-30525-fixed-zyxel-firewall-unauthenticated-remote-command-injection/
+  CVE-2022-30525:
+    area: network
+    title: Przejęcie zapory sieciowej Zyxel
+    description: Zapora sieciowa Zyxel (np. z serii USG FLEX) ma znaną, aktywnie wykorzystywaną podatność, która pozwala każdemu z internetu wykonywać na urządzeniu dowolne polecenia.
+    business_risk: Atakujący może przejąć urządzenie chroniące sieć firmy, podsłuchiwać ruch lub dostać się do komputerów w sieci.
+    recommendation: Pilnie zaktualizuj oprogramowanie (firmware) zapory Zyxel do najnowszej wersji i ogranicz dostęp do jej panelu zarządzania z internetu.
+  # http/cves/2020/CVE-2020-29583.yaml (critical; CISA KEV) ZyXel USG - Hardcoded Credentials
+  # https://nvd.nist.gov/vuln/detail/CVE-2020-29583
+  CVE-2020-29583:
+    area: passwords
+    title: Ukryte konto z wbudowanym hasłem w urządzeniu Zyxel
+    description: "Urządzenie Zyxel (zapora lub kontroler punktów dostępowych) zawiera fabryczne konto serwisowe „zyfwp” z hasłem wpisanym na stałe w oprogramowanie, które jest publicznie znane."
+    business_risk: Każdy, kto zna to hasło, może zalogować się do urządzenia i uzyskać dostęp do sieci firmy.
+    recommendation: Pilnie zaktualizuj oprogramowanie (firmware) urządzenia Zyxel do najnowszej wersji i ogranicz dostęp do zarządzania urządzeniem z internetu.
+  # http/cves/2024/CVE-2024-3400.yaml (critical; CISA KEV, ransomware) GlobalProtect - OS Command Injection
+  # https://nvd.nist.gov/vuln/detail/CVE-2024-3400
+  CVE-2024-3400:
+    area: network
+    title: Przejęcie zapory Palo Alto przez usługę GlobalProtect
+    description: Zapora Palo Alto Networks z włączoną usługą zdalnego dostępu GlobalProtect ma znaną, aktywnie wykorzystywaną podatność, która pozwala uruchomić na urządzeniu dowolny kod z pełnymi uprawnieniami, bez logowania.
+    business_risk: Atakujący może całkowicie przejąć zaporę chroniącą sieć firmy i wykorzystać ją do kradzieży danych lub ataku ransomware.
+    recommendation: "Pilnie zainstaluj poprawki PAN-OS od producenta i poproś administratora o sprawdzenie, czy urządzenie nie zostało już przejęte."
+  # http/cves/2024/CVE-2024-24919.yaml (high; CISA KEV, ransomware) Check Point Quantum Gateway - Information Disclosure
+  # https://labs.watchtowr.com/check-point-wrong-check-point-cve-2024-24919/
+  CVE-2024-24919:
+    area: passwords
+    title: Wyciek danych logowania z bramy VPN Check Point
+    description: Brama Check Point z włączonym zdalnym dostępem VPN ma znaną, aktywnie wykorzystywaną podatność, która pozwala każdemu z internetu odczytać pliki z urządzenia, w tym pliki konfiguracji i dane logowania.
+    business_risk: Przestępcy używają tak zdobytych danych, aby zalogować się do sieci firmy przez VPN.
+    recommendation: Pilnie zainstaluj poprawkę Check Point (SK182337), zmień hasła kont VPN i administratorów oraz poproś administratora o sprawdzenie logów logowania.
+  # http/cves/2023/CVE-2023-4966.yaml (high; CISA KEV, ransomware) Citrix Bleed - Leaking Session Tokens
+  # https://github.com/assetnote/exploits/blob/main/citrix/CVE-2023-4966/exploit.py
+  CVE-2023-4966: &citrix_bleed
+    area: network
+    title: Wyciek sesji z bramy Citrix NetScaler (Citrix Bleed)
+    description: Brama Citrix NetScaler ADC lub Gateway ma znaną, aktywnie wykorzystywaną podatność, która pozwala odczytać z pamięci urządzenia dane sesji zalogowanych użytkowników.
+    business_risk: Atakujący może przejąć sesje pracowników bez znajomości ich haseł i wejść do sieci firmy; takie podatności są wykorzystywane przez grupy ransomware.
+    recommendation: Pilnie zaktualizuj NetScaler zgodnie z zaleceniami Citrix, po aktualizacji zakończ wszystkie aktywne sesje użytkowników i poproś administratora o sprawdzenie, czy nie doszło do włamania.
+  # http/cves/2025/CVE-2025-5777.yaml (critical; CISA KEV, ransomware) Citrix NetScaler Memory Disclosure - CitrixBleed 2
+  # https://nvd.nist.gov/vuln/detail/CVE-2025-5777
+  CVE-2025-5777: *citrix_bleed
+  # http/cves/2025/CVE-2025-0282.yaml (critical; CISA KEV, ransomware) Ivanti Connect Secure - Stack-based Buffer Overflow
+  # https://forums.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-Policy-Secure-ZTA-Gateways-CVE-2025-0282-CVE-2025-0283
+  CVE-2025-0282:
+    area: network
+    title: Przejęcie bramy VPN Ivanti Connect Secure
+    description: Brama VPN Ivanti Connect Secure (lub Policy Secure) ma znaną, aktywnie wykorzystywaną podatność, która pozwala uruchomić na urządzeniu dowolny kod bez logowania.
+    business_risk: Atakujący może przejąć urządzenie, przez które pracownicy łączą się z siecią firmy, i uzyskać dostęp do połączonych systemów.
+    recommendation: Pilnie zaktualizuj urządzenie do wersji Ivanti Connect Secure 22.7R2.5 lub nowszej i poproś administratora o sprawdzenie, czy urządzenie nie zostało już przejęte.
+  # http/cves/2023/CVE-2023-1389.yaml (critical; CISA KEV) TP-Link Archer AX21 (AX1800) - Unauthenticated Command Injection
+  # https://nvd.nist.gov/vuln/detail/CVE-2023-1389
+  CVE-2023-1389:
+    area: network
+    title: "Przejęcie routera TP-Link Archer"
+    description: "Router TP-Link Archer AX21 ma znaną, aktywnie wykorzystywaną podatność, która pozwala każdemu z internetu wykonywać na nim dowolne polecenia z pełnymi uprawnieniami."
+    business_risk: Przejęty router może posłużyć do podsłuchiwania ruchu firmy, ataków na urządzenia w sieci lub ataków na inne firmy.
+    recommendation: Zaktualizuj oprogramowanie (firmware) routera do najnowszej wersji i wyłącz dostęp do panelu zarządzania z internetu; jeśli router nie jest już wspierany, wymień go na nowy.
+  # http/cves/2024/CVE-2024-12987.yaml (critical; CISA KEV) DrayTek Vigor - Command Injection
+  # https://nvd.nist.gov/vuln/detail/CVE-2024-12987
+  CVE-2024-12987:
+    area: network
+    title: Przejęcie routera DrayTek Vigor
+    description: Router DrayTek Vigor (np. Vigor2960 lub Vigor300B) ma znaną, aktywnie wykorzystywaną podatność, która pozwala wykonywać na nim dowolne polecenia bez logowania.
+    business_risk: Atakujący może przejąć router łączący firmę z internetem, podsłuchiwać ruch i dostać się do urządzeń w sieci firmy.
+    recommendation: Zaktualizuj oprogramowanie routera do najnowszej wersji od DrayTek; jeśli aktualizacja nie jest dostępna, zablokuj dostęp do panelu zarządzania z internetu lub wymień urządzenie.
+  # http/cves/2019/CVE-2019-7192.yaml (critical; CISA KEV, ransomware) QNAP QTS and Photo Station 6.0.3 - Remote Command Execution
+  # https://nvd.nist.gov/vuln/detail/CVE-2019-7192
+  CVE-2019-7192:
+    area: network
+    title: Przejęcie serwera plików QNAP przez Photo Station
+    description: Serwer plików (NAS) QNAP z aplikacją Photo Station ma znaną, aktywnie wykorzystywaną podatność, która pozwala osobie z internetu wykonywać na nim polecenia.
+    business_risk: "Serwery QNAP są celem ataków ransomware - przestępcy szyfrują zapisane na nich pliki i kopie zapasowe firmy, żądając okupu."
+    recommendation: "Pilnie zaktualizuj system QTS i aplikację Photo Station do najnowszych wersji, a jeśli dostęp do serwera z internetu nie jest potrzebny - wyłącz go."
+  # http/cves/2021/CVE-2021-28799.yaml (critical; CISA KEV, ransomware) QNAP HBS 3 - Broken Access Control
+  # https://www.qnap.com/en/security-advisory/QSA-21-13
+  CVE-2021-28799:
+    area: network
+    title: Nieuprawniony dostęp do serwera QNAP przez Hybrid Backup Sync
+    description: Serwer plików (NAS) QNAP z aplikacją do kopii zapasowych Hybrid Backup Sync 3 ma znaną, aktywnie wykorzystywaną podatność, która pozwala zalogować się do urządzenia bez uprawnień.
+    business_risk: "Podatność była wykorzystywana do szyfrowania plików na serwerach QNAP dla okupu - firma może stracić dane i kopie zapasowe."
+    recommendation: Pilnie zaktualizuj aplikację Hybrid Backup Sync i system QTS do najnowszych wersji, sprawdź kopie zapasowe i wyłącz dostęp do serwera z internetu, jeśli nie jest potrzebny.
+  # http/cves/2021/CVE-2021-34473.yaml (critical; CISA KEV, ransomware) Exchange Server - Remote Code Execution
+  # https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-34473
+  CVE-2021-34473: &exchange_rce
+    area: applications
+    title: Przejęcie serwera poczty Microsoft Exchange
+    description: Serwer poczty Microsoft Exchange ma znaną, aktywnie wykorzystywaną podatność, która pozwala osobie z internetu przejąć serwer.
+    business_risk: Atakujący może czytać i wysyłać pocztę firmy, wykraść dane, zainstalować złośliwe oprogramowanie i zaatakować kolejne systemy w sieci.
+    recommendation: Pilnie zainstaluj najnowsze aktualizacje Exchange i poproś administratora o sprawdzenie serwera pod kątem włamania.
+  # http/cves/2021/CVE-2021-26855.yaml (critical; CISA KEV, ransomware) Microsoft Exchange Server SSRF Vulnerability
+  # https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2021-26855
+  CVE-2021-26855: *exchange_rce
+  # http/cves/2022/CVE-2022-41352.yaml (critical; CISA KEV, ransomware) Zimbra Collaboration - Unrestricted File Upload
+  # https://nvd.nist.gov/vuln/detail/CVE-2022-41352
+  CVE-2022-41352:
+    area: applications
+    title: Przejęcie serwera poczty Zimbra
+    description: Serwer poczty Zimbra ma znaną, aktywnie wykorzystywaną podatność, która pozwala umieścić na serwerze dowolne pliki bez logowania.
+    business_risk: Atakujący może przejąć serwer, czytać pocztę firmy i uzyskać dostęp do kont innych użytkowników.
+    recommendation: Zaktualizuj Zimbra do najnowszej wersji z poprawkami i poproś administratora o zainstalowanie pakietu pax zgodnie z zaleceniem producenta.
+  # javascript/cves/2024/CVE-2024-45519.yaml (critical; CISA KEV) Zimbra Collaboration Suite < 9.0.0 - Remote Code Execution
+  # https://wiki.zimbra.com/wiki/Zimbra_Security_Advisories
+  CVE-2024-45519:
+    area: network
+    title: Zdalne wykonanie poleceń na serwerze poczty Zimbra
+    description: "Usługa PostJournal serwera poczty Zimbra ma znaną, aktywnie wykorzystywaną podatność, która pozwala wykonać na serwerze dowolne polecenia przez specjalnie przygotowaną wiadomość e-mail, bez logowania."
+    business_risk: Atakujący może przejąć serwer poczty, czytać i wysyłać wiadomości w imieniu firmy oraz atakować kolejne systemy.
+    recommendation: Pilnie zaktualizuj Zimbra do najnowszej wersji z poprawką i poproś administratora o sprawdzenie serwera pod kątem włamania.
+  # http/cves/2020/CVE-2020-12641.yaml (critical; CISA KEV) Roundcube Webmail - Command Injection
+  # https://nvd.nist.gov/vuln/detail/CVE-2020-12641
+  CVE-2020-12641:
+    area: applications
+    title: Podatna wersja poczty przez przeglądarkę Roundcube
+    description: Poczta przez przeglądarkę (webmail) Roundcube działa w starej wersji ze znaną podatnością, która w określonych warunkach pozwala wykonać na serwerze dowolne polecenia.
+    business_risk: Przejęcie serwera poczty umożliwia czytanie korespondencji firmy i przejmowanie kont pocztowych.
+    recommendation: "Zaktualizuj Roundcube do najnowszej wersji (co najmniej 1.4.5 lub 1.3.12) - zwykle robi to firma hostingowa lub administrator serwera poczty."
+  # http/cves/2024/CVE-2024-4577.yaml (critical; CISA KEV, ransomware) PHP CGI - Argument Injection
+  # https://s4e.io/tools/php-cgi-code-injection-cve-2024-4577
+  CVE-2024-4577:
+    area: applications
+    title: Przejęcie serwera przez podatność w PHP (tryb CGI)
+    description: Serwer strony uruchamia PHP w trybie CGI w wersji ze znaną, aktywnie wykorzystywaną podatnością, która pozwala osobie z internetu wykonać na serwerze dowolny kod.
+    business_risk: Atakujący może przejąć serwer, podmienić stronę, wykraść dane klientów lub zainstalować złośliwe oprogramowanie, w tym ransomware.
+    recommendation: Pilnie zaktualizuj PHP do najnowszej wersji z poprawkami lub poproś o to firmę hostingową.
+  # http/cves/2021/CVE-2021-41773.yaml (high; CISA KEV, ransomware) Apache 2.4.49 - Path Traversal and Remote Code Execution
+  # https://nvd.nist.gov/vuln/detail/CVE-2021-41773
+  CVE-2021-41773:
+    area: applications
+    title: Odczyt plików i przejęcie serwera WWW Apache
+    description: Serwer WWW Apache działa w wersji 2.4.49 ze znaną, aktywnie wykorzystywaną podatnością, która pozwala odczytać pliki spoza katalogu strony, a w niektórych konfiguracjach wykonać na serwerze dowolny kod.
+    business_risk: Atakujący może wykraść pliki konfiguracyjne i hasła z serwera albo przejąć go całkowicie.
+    recommendation: Pilnie zaktualizuj serwer Apache do najnowszej wersji lub poproś o to firmę hostingową.
+  # http/cves/2020/CVE-2020-25213.yaml (critical; CISA KEV) WordPress File Manager Plugin - Remote Code Execution
+  # https://nvd.nist.gov/vuln/detail/CVE-2020-25213
+  CVE-2020-25213:
+    area: applications
+    title: Przejęcie strony WordPress przez wtyczkę File Manager
+    description: Strona WordPress używa wtyczki File Manager w starej wersji (sprzed 6.9), która pozwala każdemu z internetu wgrać na serwer pliki PHP i uruchomić dowolny kod.
+    business_risk: Atakujący może przejąć stronę, umieścić na niej złośliwe oprogramowanie lub fałszywe treści i wykraść dane klientów.
+    recommendation: Natychmiast zaktualizuj wtyczkę File Manager do najnowszej wersji lub usuń ją, jeśli nie jest potrzebna, i poproś o sprawdzenie, czy na serwerze nie pojawiły się obce pliki.
+  # http/cves/2024/CVE-2024-34102.yaml (critical; CISA KEV) Adobe Commerce & Magento - CosmicSting
+  # https://github.com/spacewasp/public_docs/blob/main/CVE-2024-34102.md
+  CVE-2024-34102:
+    area: applications
+    title: Przejęcie sklepu Adobe Commerce / Magento (CosmicSting)
+    description: Sklep internetowy Adobe Commerce lub Magento ma znaną, aktywnie wykorzystywaną podatność, która pozwala osobie z internetu uruchomić na serwerze dowolny kod.
+    business_risk: Atakujący może przejąć sklep, wykraść dane klientów i zamówień albo podmienić stronę płatności, aby przechwytywać dane kart.
+    recommendation: "Pilnie zaktualizuj sklep do wersji z poprawką (np. 2.4.7-p1, 2.4.6-p6 lub nowszej) i poproś wykonawcę sklepu o sprawdzenie, czy nie doszło do włamania."
+  # http/cves/2018/CVE-2018-7600.yaml (critical; CISA KEV, ransomware) Drupal - Remote Code Execution
+  # https://nvd.nist.gov/vuln/detail/CVE-2018-7600
+  CVE-2018-7600:
+    area: applications
+    title: Przejęcie strony Drupal (Drupalgeddon 2)
+    description: Strona działa na starej wersji systemu Drupal ze znaną, masowo wykorzystywaną podatnością, która pozwala osobie z internetu uruchomić na serwerze dowolny kod.
+    business_risk: Atakujący może przejąć stronę i serwer, wykraść dane lub wykorzystać stronę do rozsyłania złośliwego oprogramowania.
+    recommendation: Pilnie zaktualizuj Drupal do najnowszej wspieranej wersji i poproś wykonawcę strony o sprawdzenie, czy nie doszło do włamania.
+  # http/cves/2021/CVE-2021-44228.yaml (critical; CISA KEV, ransomware) Apache Log4j2 Remote Code Injection
+  # https://nvd.nist.gov/vuln/detail/CVE-2021-44228
+  CVE-2021-44228:
+    area: applications
+    title: Krytyczna podatność Log4Shell w aplikacji
+    description: Aplikacja na serwerze używa biblioteki Apache Log4j w wersji ze znaną, masowo wykorzystywaną podatnością Log4Shell, która pozwala osobie z internetu uruchomić na serwerze dowolny kod.
+    business_risk: Atakujący może przejąć serwer i dostać się przez niego do innych systemów firmy.
+    recommendation: Poproś dostawcę lub administratora aplikacji o pilną aktualizację biblioteki Log4j (do wersji 2.17.0 lub nowszej) albo całej aplikacji do wersji z poprawką.
+  # http/cves/2025/CVE-2025-24813.yaml (critical; CISA KEV) Apache Tomcat Path Equivalence - Remote Code Execution
+  # https://scrapco.de/blog/analysis-of-cve-2025-24813-apache-tomcat-path-equivalence-rce.html
+  CVE-2025-24813:
+    area: applications
+    title: Przejęcie serwera aplikacji Apache Tomcat
+    description: Serwer aplikacji Apache Tomcat ma znaną, aktywnie wykorzystywaną podatność, która przy włączonym zapisie plików przez serwer pozwala wgrać na niego pliki i uruchomić dowolny kod.
+    business_risk: Atakujący może przejąć serwer, wykraść dane lub zainstalować złośliwe oprogramowanie.
+    recommendation: Zaktualizuj Tomcat do wersji 11.0.3, 10.1.35, 9.0.98 lub nowszej.
+  # http/cves/2024/CVE-2024-1709.yaml (critical; CISA KEV, ransomware) ConnectWise ScreenConnect 23.9.7 - Authentication Bypass
+  # https://www.huntress.com/blog/a-catastrophe-for-control-understanding-the-screenconnect-authentication-bypass
+  CVE-2024-1709:
+    area: network
+    title: Przejęcie narzędzia zdalnej pomocy ConnectWise ScreenConnect
+    description: Serwer ConnectWise ScreenConnect (narzędzie do zdalnej pomocy i zarządzania komputerami) ma znaną, aktywnie wykorzystywaną podatność, która pozwala ominąć logowanie.
+    business_risk: Atakujący może uzyskać zdalny dostęp do komputerów zarządzanych tym narzędziem; podatność była wykorzystywana w atakach ransomware.
+    recommendation: Pilnie zaktualizuj ScreenConnect do wersji 23.9.8 lub nowszej i poproś dostawcę IT o sprawdzenie, czy nie utworzono nowych kont ani nie zainstalowano obcego oprogramowania.
+  # http/cves/2024/CVE-2024-57727.yaml (high; CISA KEV, ransomware) SimpleHelp <= 5.5.7 - Unauthenticated Path Traversal
+  # https://simple-help.com/kb---security-vulnerabilities-01-2025#security-vulnerabilities-in-simplehelp-5-5-7-and-earlier
+  CVE-2024-57727:
+    area: passwords
+    title: Wyciek haseł z narzędzia zdalnej pomocy SimpleHelp
+    description: Serwer SimpleHelp (narzędzie do zdalnej pomocy) ma znaną, aktywnie wykorzystywaną podatność, która pozwala każdemu z internetu pobrać pliki konfiguracji z hasłami i innymi poufnymi danymi.
+    business_risk: Przestępcy wykorzystują to, aby przejąć narzędzie i przez nie dostać się do komputerów firmy, m.in. w atakach ransomware.
+    recommendation: Pilnie zaktualizuj SimpleHelp do wersji 5.5.8 lub nowszej, zmień hasła kont technicznych i poproś dostawcę IT o sprawdzenie, czy nie doszło do nadużyć.
+  # http/cves/2024/CVE-2024-40711.yaml (critical; CISA KEV, ransomware) Veeam Backup & Replication - Unauthenticated
+  # https://nvd.nist.gov/vuln/detail/CVE-2024-40711
+  CVE-2024-40711:
+    area: network
+    title: Przejęcie serwera kopii zapasowych Veeam
+    description: Serwer Veeam Backup & Replication ma znaną, aktywnie wykorzystywaną podatność, która pozwala uruchomić na nim dowolny kod bez logowania.
+    business_risk: "Grupy ransomware atakują serwery kopii zapasowych, aby usunąć kopie przed zaszyfrowaniem danych - firma może stracić możliwość odtworzenia danych."
+    recommendation: Pilnie zaktualizuj Veeam Backup & Replication do wersji z poprawką, ogranicz dostęp do serwera z internetu i upewnij się, że firma ma kopię zapasową przechowywaną poza siecią.
+  # http/cves/2022/CVE-2022-26134.yaml (critical; CISA KEV, ransomware) Confluence - Remote Code Execution
+  # https://attackerkb.com/topics/BH1D56ZEhs/cve-2022-26134/rapid7-analysis
+  CVE-2022-26134:
+    area: applications
+    title: Przejęcie serwera Atlassian Confluence
+    description: Serwer Atlassian Confluence ma znaną, aktywnie wykorzystywaną podatność, która pozwala osobie z internetu uruchomić na nim dowolny kod bez logowania.
+    business_risk: Atakujący może wykraść dokumentację i dane firmy z Confluence, przejąć serwer i atakować kolejne systemy.
+    recommendation: Pilnie zaktualizuj Confluence do najnowszej wersji i poproś administratora o sprawdzenie, czy nie doszło do włamania.
+  # javascript/cves/2024/CVE-2024-23897.yaml (high; CISA KEV, ransomware) Jenkins < 2.441 - Arbitrary File Read
+  # https://www.jenkins.io/security/advisory/2024-01-24/#SECURITY-3314
+  CVE-2024-23897:
+    area: applications
+    title: Odczyt plików z serwera Jenkins
+    description: Serwer Jenkins (narzędzie do automatycznego budowania oprogramowania) ma znaną, aktywnie wykorzystywaną podatność, która pozwala bez logowania odczytać pliki z serwera.
+    business_risk: "Na serwerach Jenkins często przechowywane są klucze i hasła do repozytoriów kodu i innych serwerów - atakujący może je wykraść i przejąć kolejne systemy."
+    recommendation: "Zaktualizuj Jenkins do wersji 2.442 lub nowszej (LTS: 2.426.3 lub nowszej) i zmień hasła oraz klucze zapisane na serwerze."
+  # http/cves/2021/CVE-2021-22205.yaml (critical; CISA KEV, ransomware) GitLab CE/EE - Remote Code Execution
+  # https://gitlab.com/gitlab-com/gl-security/security-operations/gl-redteam/red-team-research/cve-2021-22205-hash-generator
+  CVE-2021-22205:
+    area: applications
+    title: Przejęcie serwera GitLab
+    description: Serwer GitLab działa w wersji ze znaną, aktywnie wykorzystywaną podatnością, która pozwala osobie z internetu wykonać na serwerze dowolne polecenia przez przesłanie specjalnie przygotowanego obrazka.
+    business_risk: Atakujący może wykraść kod źródłowy i hasła zapisane w projektach, a następnie zaatakować kolejne systemy firmy.
+    recommendation: Pilnie zaktualizuj GitLab do najnowszej wersji i poproś administratora o sprawdzenie, czy nie doszło do włamania.
+  # http/cves/2025/CVE-2025-53770.yaml (critical; CISA KEV, ransomware) Microsoft SharePoint Server - Remote Code Execution (ToolShell)
+  # https://nvd.nist.gov/vuln/detail/CVE-2025-53770
+  CVE-2025-53770:
+    area: applications
+    title: Przejęcie serwera Microsoft SharePoint (ToolShell)
+    description: Lokalny serwer Microsoft SharePoint ma znaną, aktywnie wykorzystywaną podatność, która pozwala osobie z internetu uruchomić na nim dowolny kod.
+    business_risk: Atakujący może wykraść dokumenty firmy, przejąć serwer i wykorzystać go do dalszych ataków, w tym ransomware.
+    recommendation: Pilnie zainstaluj poprawki Microsoft dla SharePoint i poproś administratora o sprawdzenie serwera pod kątem włamania.
+  # http/cves/2023/CVE-2023-23752.yaml (medium; CISA KEV) Joomla! Webservice - Password Disclosure
+  # https://unsafe.sh/go-149780.html
+  CVE-2023-23752:
+    area: passwords
+    title: Wyciek haseł ze strony Joomla
+    description: Strona działa na systemie Joomla w wersji od 4.0.0 do 4.2.7, która pozwala każdemu z internetu odczytać poufne dane, w tym hasła.
+    business_risk: Atakujący może użyć tych danych, aby zalogować się do bazy danych lub panelu strony i ją przejąć.
+    recommendation: Zaktualizuj Joomla do wersji 4.2.8 lub nowszej i zmień hasło do bazy danych oraz hasła administratorów strony.
+  # http/cves/2024/CVE-2024-28000.yaml (critical; not in KEV) WordPress LiteSpeed Cache - Unauthenticated Privilege Escalation to Admin
+  # https://nvd.nist.gov/vuln/detail/CVE-2024-28000
+  CVE-2024-28000:
+    area: applications
+    title: Przejęcie strony WordPress przez wtyczkę LiteSpeed Cache
+    description: Strona WordPress używa wtyczki LiteSpeed Cache w podatnej wersji, która pozwala osobie z internetu nadać sobie uprawnienia administratora.
+    business_risk: Atakujący może przejąć stronę, dodawać złośliwe treści i wtyczki oraz wykraść dane klientów.
+    recommendation: Zaktualizuj wtyczkę LiteSpeed Cache do najnowszej wersji i sprawdź listę kont administratorów strony.
+  # http/cves/2024/CVE-2024-10924.yaml (critical; not in KEV) Really Simple Security < 9.1.2 - Authentication Bypass
+  # https://plugins.trac.wordpress.org/browser/really-simple-ssl/tags/9.1.1.1/security/wordpress/two-fa/class-rsssl-two-factor-on-board-api.php#L277
+  CVE-2024-10924:
+    area: applications
+    title: Logowanie bez hasła na stronie WordPress (Really Simple Security)
+    description: Strona WordPress używa wtyczki Really Simple Security w podatnej wersji, która przy włączonym logowaniu dwuskładnikowym pozwala zalogować się na dowolne konto, także administratora, bez hasła.
+    business_risk: Atakujący może przejąć stronę i wykorzystać ją do oszustw lub rozsyłania złośliwego oprogramowania.
+    recommendation: Zaktualizuj wtyczkę Really Simple Security do wersji 9.1.2 lub nowszej i sprawdź listę kont administratorów strony.
+  # http/cves/2023/CVE-2023-6553.yaml (critical; not in KEV) Worpress Backup Migration <= 1.3.7 - Unauthenticated Remote Code Execution
+  # https://www.wordfence.com/blog/2023/12/critical-unauthenticated-remote-code-execution-found-in-backup-migration-plugin/
+  CVE-2023-6553:
+    area: applications
+    title: Przejęcie strony WordPress przez wtyczkę Backup Migration
+    description: Strona WordPress używa wtyczki Backup Migration w wersji 1.3.7 lub starszej, która pozwala osobie z internetu uruchomić na serwerze dowolny kod.
+    business_risk: Atakujący może przejąć stronę i serwer, wykraść dane lub umieścić na stronie złośliwe oprogramowanie.
+    recommendation: Zaktualizuj wtyczkę Backup Migration do wersji 1.3.8 lub nowszej i poproś o sprawdzenie, czy na serwerze nie pojawiły się obce pliki.
+  # http/cves/2024/CVE-2024-27956.yaml (critical; not in KEV) WordPress Automatic Plugin <= 3.92.0 - SQL Injection
+  # https://github.com/truonghuuphuc/CVE-2024-27956
+  CVE-2024-27956:
+    area: applications
+    title: Włamanie do bazy danych strony WordPress (wtyczka Automatic)
+    description: Strona WordPress używa wtyczki Automatic w wersji 3.92.0 lub starszej, która pozwala osobie z internetu wykonywać dowolne zapytania do bazy danych strony.
+    business_risk: Atakujący może wykraść dane z bazy, np. dane klientów i hasła, albo zmienić zawartość strony.
+    recommendation: Zaktualizuj wtyczkę Automatic do wersji 3.92.1 lub nowszej i sprawdź listę kont administratorów strony.
+  # http/cves/2023/CVE-2023-28121.yaml (critical; not in KEV) WooCommerce Payments - Unauthorized Admin Access
+  # https://nvd.nist.gov/vuln/detail/CVE-2023-28121
+  CVE-2023-28121:
+    area: applications
+    title: Przejęcie sklepu WooCommerce przez wtyczkę WooCommerce Payments
+    description: Sklep na WordPressie używa wtyczki WooCommerce Payments w wersji 5.6.1 lub starszej, która pozwala osobie z internetu działać jako administrator.
+    business_risk: Atakujący może przejąć sklep, wykraść dane klientów i zamówień lub zmienić jego ustawienia.
+    recommendation: Zaktualizuj wtyczkę WooCommerce Payments do najnowszej wersji i sprawdź listę kont administratorów sklepu.
+  # http/cves/2023/CVE-2023-32243.yaml (critical; not in KEV) WordPress Elementor Lite 5.7.1 - Arbitrary Password Reset
+  # https://nvd.nist.gov/vuln/detail/CVE-2023-32243
+  CVE-2023-32243:
+    area: passwords
+    title: Zmiana hasła dowolnego użytkownika strony WordPress (Essential Addons for Elementor)
+    description: Strona WordPress używa wtyczki Essential Addons for Elementor w wersji od 5.4.0 do 5.7.1, która pozwala osobie z internetu zmienić hasło dowolnego użytkownika, także administratora.
+    business_risk: Atakujący może przejąć konto administratora i całą stronę.
+    recommendation: Zaktualizuj wtyczkę Essential Addons for Elementor do wersji 5.7.2 lub nowszej i sprawdź listę kont administratorów strony.
+  # http/cves/2026/CVE-2026-87902.yaml (critical; CISA KEV) WordPress Core - PHP Template Path Traversal
+  # https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-7hp8-65ch-5whp
+  CVE-2026-87902:
+    area: applications
+    title: Podatność w systemie WordPress pozwalająca dołączać pliki
+    description: Strona działa na wersji WordPressa ze znaną, aktywnie wykorzystywaną podatnością, która pozwala osobie z internetu dołączyć do strony wybrany plik PHP z serwera.
+    business_risk: Zależnie od konfiguracji serwera i motywu atakujący może odczytać poufne dane lub uruchomić na serwerze dowolny kod.
+    recommendation: Zaktualizuj WordPress do najnowszej wersji poprawkowej dla używanej gałęzi i włącz automatyczne aktualizacje.
 
 # Kinds of problems detected by Nuclei templates, used when a template has no entry in `nuclei`.
 # Checked in order - the first class whose path fragment occurs in the template path

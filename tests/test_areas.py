@@ -125,3 +125,18 @@ def test_generic_level_names_the_generic_entry(make_row, monkeypatch):
     row = nuclei_rows(make_row, nuclei_finding("odd", "http/miscellaneous/odd.yaml"))
     entry = enrich(process_results(row, []).reports[0], catalog)
     assert (entry["text_level"], entry["text_entry_used"]) == ("generic", "generic")
+
+
+def test_template_keys_look_like_nuclei_template_ids():
+    import re
+
+    keys = load_catalog()["nuclei"]
+    assert len(keys) >= 40
+    assert all(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", key) for key in keys), keys
+
+
+def test_cve_finding_uses_its_template_text(make_row):
+    entry = _finding(make_row, "CVE-2024-4577", "http/cves/2024/CVE-2024-4577.yaml", severity="critical",
+                     tags=["cve", "php", "kev"])
+    assert (entry["text_level"], entry["text_entry_used"]) == ("template", "nuclei.CVE-2024-4577")
+    assert entry["area"] == "applications" and "PHP" in entry["title"]
