@@ -7,7 +7,8 @@ standard and Cybercover incremental scans. It does not modify Artemis or its aut
 ## Deployment
 
 This version uses Artemis internals and was last verified against Artemis commit
-`8a79b34` (`certpl/artemis:latest` of 2026-11-12); see "Upgrading Artemis" below.
+`8a79b34` (image `certpl/artemis:8a79b34ca808a973d34a4ad713272cecc176e1a7`); see "Upgrading Artemis"
+below.
 The image must provide Artemis, FastAPI, PyYAML and its usual dependencies.
 
 Scans are requested through Artemis' `/api/add`: a monthly full scan with targets only, and daily
@@ -16,17 +17,17 @@ incremental scans with `enabled_modules` = `nuclei-router`, `cybercover_port_sca
 conventions to tell them apart.
 
 Clone this repository as `cybercover_reports` inside the Artemis directory (next
-to Artemis' `docker-compose.yaml`) and start Artemis as usual:
-
-```sh
-./scripts/start --mode=development   # or --mode=production
-```
+to Artemis' `docker-compose.yaml`) and start Artemis at the pinned image as described in the
+`cybercover_incremental` README ("Starting Artemis"). Do not use Artemis' `./scripts/start`:
+production mode pulls `certpl/artemis:latest` (an uncontrolled upgrade), and development mode builds an
+unpinned image, mounts the Artemis checkout over `/opt` and publishes PostgreSQL on all interfaces.
+This service's code is mounted read-only from this checkout; after a change, run
+`docker compose -p artemis restart cybercover-reports`.
 
 No Artemis file is modified: Artemis' `scripts/find_docker_compose_files`
 automatically includes every `*/docker-compose.yml`, so this repo's
 `docker-compose.yml` adds the `cybercover-reports` service (the same mechanism
-Artemis-modules-extra uses). Development mode generates `docker-compose.dev.yml`
-from it. `CYBERCOVER_REPORTS_DIR` in `.env` can point to a clone elsewhere.
+Artemis-modules-extra uses). `CYBERCOVER_REPORTS_DIR` in `.env` can point to a clone elsewhere.
 
 The service mounts the reporters of Artemis-modules-extra (SSL checks, sqlmap,
 XSS, ...), which Artemis-modules-extra mounts only into its autoreporter.
@@ -54,11 +55,10 @@ verify effective restrictions from an external host. The token grants access to
 all analyses; the portal must authorize each client against its own analysis IDs and targets.
 No database or Redis credentials should be sent to clients.
 
-Check the service after startup using the same mode as `scripts/start`:
+Check the service after startup:
 
 ```sh
-docker compose -f docker-compose.dev.yaml logs --tail=50 cybercover-reports
-# Production: docker compose -f docker-compose.yaml logs --tail=50 cybercover-reports
+docker logs --tail=50 artemis-cybercover-reports-1
 ```
 
 ```sh
@@ -144,8 +144,7 @@ review them before presenting them to customers. No LLM is called by the service
 report types lack a text, or catalog keys that are not report types (typos):
 
 ```sh
-docker compose -f docker-compose.dev.yaml exec cybercover-reports python3 -m cybercover_reports.coverage
-# Production: docker compose -f docker-compose.yaml exec cybercover-reports ...
+docker exec artemis-cybercover-reports-1 python3 -m cybercover_reports.coverage
 ```
 
 Run it after adding catalog entries and after Artemis or Artemis-modules-extra upgrades (new report
