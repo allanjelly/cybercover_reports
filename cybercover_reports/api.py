@@ -18,7 +18,7 @@ from artemis.json_utils import JSONEncoderAdditionalTypes
 from artemis.karton_utils import get_num_pending_tasks
 
 from .catalog import SPECIFIC_LEVELS, enrich, load_catalog
-from .loader import load_analyses, load_results
+from .loader import load_analyses, load_analysis, load_results
 from .reporting import ProcessedResults, process_results
 from .summary import sort_findings
 
@@ -136,7 +136,7 @@ def api_docs() -> Any:
 def findings(analysis_id: UUID) -> dict:
     analysis_id_str = str(analysis_id)
     db = get_db()
-    analysis = db.get_analysis_by_id(analysis_id_str)
+    analysis = load_analysis(db, analysis_id_str)
     if analysis is None:
         raise HTTPException(status_code=404, detail="Analysis not found")
 

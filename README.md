@@ -191,9 +191,10 @@ Nuclei normal form groups by hostname and template and may merge different ports
 or paths. We normalize ungrouped Nuclei template identity to `template-id` for
 deduplication across standard and incremental scans, after applying Artemis filtering; Artemis
 template groups retain their group identity. Scan types and time are not
-encoded in the ID. IDs are computed on every request with the running Artemis'
-reporters, so they are consistent within and across responses of one Artemis version, but an
-Artemis upgrade may change all of them at once: they are not persistent keys. An absent finding,
+encoded in the ID. IDs are computed on every request with the running reporters (Artemis', those of
+Artemis-modules-extra) and this package's normalization, so they are consistent within and across
+responses of one version set, but an upgrade of Artemis, Artemis-modules-extra or cybercover_reports
+may change all of them at once: they are not persistent keys. An absent finding,
 especially in an incremental scan, does not prove it was fixed. The portal manages finding lifecycle.
 
 Nuclei reports use Artemis' English extraction to avoid failing on new templates

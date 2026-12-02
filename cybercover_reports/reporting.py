@@ -225,6 +225,9 @@ def process_results(rows: Iterable[dict[str, Any]], blocklist: list[Any]) -> Pro
                     report.additional_data["template_name"] = f"custom:{template_id}"
                 report.normal_form = report.get_normal_form()
         except Exception as exc:  # noqa: BLE001 - isolate any failure to its row
+            if isinstance(exc, Warning):
+                # Only raised when warnings are errors (the tests: a deprecated API in this package).
+                raise
             log.exception("Unable to process task result %s", row.get("id"))
             # Our own RowError messages are safe to return; other exception texts may contain data
             # from the task result and stay in the service log.

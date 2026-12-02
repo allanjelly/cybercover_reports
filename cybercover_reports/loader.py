@@ -18,11 +18,28 @@ def load_results(db: DB, analysis_id: str) -> Iterator[dict[str, Any]]:
                 yield dict(row._mapping)
 
 
+ANALYSIS_COLUMNS = (
+    Analysis.id,
+    Analysis.created_at,
+    Analysis.target,
+    Analysis.tag,
+    Analysis.stopped,
+    Analysis.disabled_modules,
+)
+
+
+def load_analysis(db: DB, analysis_id: str) -> Optional[dict[str, Any]]:
+    """One analysis, or None. Instead of DB.get_analysis_by_id, which uses SQLAlchemy's deprecated
+    Query.get()."""
+    statement = select(*ANALYSIS_COLUMNS).where(Analysis.id == analysis_id)
+    with db._engine.connect() as connection:
+        row = connection.execute(statement).first()
+    return dict(row._mapping) if row is not None else None
+
+
 def load_analyses(db: DB, targets: list[str], tag: Optional[str] = None) -> list[dict[str, Any]]:
     """Analyses of the given targets (as entered in /api/add), oldest first."""
-    statement = select(
-        Analysis.id, Analysis.created_at, Analysis.target, Analysis.tag, Analysis.stopped, Analysis.disabled_modules
-    ).where(Analysis.target.in_(targets))
+    statement = select(*ANALYSIS_COLUMNS).where(Analysis.target.in_(targets))
     if tag is not None:
         statement = statement.where(Analysis.tag == tag)
     statement = statement.order_by(Analysis.created_at, Analysis.id)

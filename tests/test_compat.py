@@ -22,10 +22,11 @@ PACKAGE = Path(__file__).resolve().parent.parent / "cybercover_reports"
 
 
 def _guarded(node: ast.AST, parents: dict) -> bool:
-    """Inside a `try` whose handlers catch ImportError: an optional import."""
+    """In the body of a `try` whose handlers catch ImportError: an optional import. Imports in the
+    handlers, `else` and `finally` (e.g. a fallback import) are required."""
     while node in parents:
-        node = parents[node]
-        if isinstance(node, ast.Try):
+        child, node = node, parents[node]
+        if isinstance(node, (ast.Try, getattr(ast, "TryStar", ast.Try))) and child in node.body:
             for handler in node.handlers:
                 names = [handler.type] if not isinstance(handler.type, ast.Tuple) else list(handler.type.elts)
                 if any(isinstance(n, ast.Name) and n.id in ("ImportError", "ModuleNotFoundError") for n in names):
@@ -56,7 +57,7 @@ def config_settings() -> List[str]:
     return sorted(found)
 
 
-IMPORTS = sorted(set(artemis_imports()))
+IMPORTS = sorted(set(artemis_imports()), key=lambda item: (item[0], item[1], item[2] or ""))
 
 
 def test_the_package_imports_something_from_artemis():
@@ -112,7 +113,48 @@ def test_reporting_functions_we_call():
     _bind(NucleiReporter.create_reports, "task_result", "language")
     _bind(PortScannerReporter.create_reports, "task_result", "language")
     reporters = get_all_reporters()
-    assert reporters and all(callable(getattr(r, "get_report_types", None)) for r in reporters)
+    assert reporters
+    for reporter in reporters:
+        for method in ("get_report_types", "get_assets", "get_alerts"):
+            assert callable(getattr(reporter, method, None)), f"{reporter.__name__} has no {method}()"
+        _bind(reporter.create_reports, {"task": "result"}, "language")  # reporting.py: create_reports(data, lang)
+        _bind(reporter.get_assets, {"task": "result"})  # reporting.py: reporter.get_assets(data)
+        _bind(reporter.get_alerts, [])  # reporting.py: reporter.get_alerts(deduplicated)
+
+
+def test_enums_we_use():
+    from artemis.reporting.base.asset_type import AssetType
+    from artemis.reporting.base.language import Language
+
+    assert Language.en_US and Language.pl_PL
+    assert AssetType.DOMAIN
+
+
+def _attributes(variable: str) -> List[str]:
+    """Every `<variable>.<attribute>` the package's code reads or sets (e.g. report.severity); comments and
+    strings do not count."""
+    found = set()
+    for file in PACKAGE.rglob("*.py"):
+        for node in ast.walk(ast.parse(file.read_text(), str(file))):
+            if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id == variable:
+                found.add(node.attr)
+    return sorted(found)
+
+
+@pytest.mark.parametrize("name", _attributes("report"))
+def test_report_attribute_exists(name):
+    """An attribute the package sets but Report no longer has would be created silently, and the
+    deduplication and normal forms of Artemis would no longer see it."""
+    from artemis.reporting.base.report import Report
+
+    assert name in getattr(Report, "__dataclass_fields__", {}) or hasattr(Report, name), f"Report has no {name}"
+
+
+@pytest.mark.parametrize("name", _attributes("asset"))
+def test_asset_attribute_exists(name):
+    from artemis.reporting.base.asset import Asset
+
+    assert name in getattr(Asset, "__dataclass_fields__", {}) or hasattr(Asset, name), f"Asset has no {name}"
 
 
 def test_report_fields_we_read():
@@ -133,10 +175,14 @@ def test_database_and_api():
     from artemis.db import DB, Analysis, TaskResult
     from artemis.karton_utils import get_num_pending_tasks
 
-    _bind(DB.get_analysis_by_id, "self", "analysis-id")
     _bind(get_num_pending_tasks, "backend")
     assert callable(verify_api_token)
     analysis = set(Analysis.__table__.columns.keys())
     assert {"id", "target", "tag", "disabled_modules", "stopped", "created_at"} <= analysis, analysis
     task_result = set(TaskResult.__table__.columns.keys())
-    assert {"id", "analysis_id", "created_at"} <= task_result, task_result
+    used = {
+        "id", "analysis_id", "created_at", "status", "status_reason", "task", "result", "target_string", "receiver", "tag"
+    }
+    assert used <= task_result, used - task_result
+    # loader.py runs its queries on the private engine of Artemis' DB.
+    assert re.search(r"self\._engine\s*=", inspect.getsource(DB.__init__)), "DB no longer sets self._engine"

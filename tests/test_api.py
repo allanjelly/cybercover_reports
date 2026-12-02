@@ -16,6 +16,7 @@ class FakeDB:
 def setup_api(monkeypatch, rows, pending=None):
     monkeypatch.setattr(Config.Miscellaneous, "API_TOKEN", "test-token")
     monkeypatch.setattr(api, "get_db", lambda: FakeDB())
+    monkeypatch.setattr(api, "load_analysis", lambda db, analysis_id: db.get_analysis_by_id(analysis_id))
     monkeypatch.setattr(api, "load_results", lambda db, analysis_id: iter(rows))
     monkeypatch.setattr(api, "KartonBackend", lambda **kwargs: object())
     values = iter(pending or [0, 0])
@@ -77,6 +78,16 @@ def test_real_loader_with_api_isolates_analysis(monkeypatch, make_row):
               receiver TEXT, target_string TEXT, status_reason TEXT, headers_string TEXT,
               logs TEXT, task JSON, result JSON, additional_info JSON, fulltext TEXT
             )"""
+        )
+        # The analysis itself, read by loader.load_analysis.
+        conn.exec_driver_sql(
+            """CREATE TABLE analysis (
+              id TEXT, created_at DATETIME, target TEXT, tag TEXT, stopped BOOLEAN, disabled_modules TEXT
+            )"""
+        )
+        conn.exec_driver_sql(
+            "INSERT INTO analysis (id, created_at, target, tag, stopped, disabled_modules) VALUES (?, ?, ?, ?, ?, ?)",
+            (ANALYSIS_ID, "2026-01-01 00:00:00", "example.test", None, False, ""),
         )
         for analysis_id, row_id in [(ANALYSIS_ID, "correct"), ("other", "other")]:
             row = make_row("cybercover_port_scanner",

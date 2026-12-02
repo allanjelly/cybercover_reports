@@ -17,3 +17,8 @@ cybercover_reports = ["catalog/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# A deprecated API called from this package fails the tests (it would break with a later Artemis or
+# library); deprecations inside stock Artemis are CERT-Polska's.
+filterwarnings = [
+    "error::DeprecationWarning:cybercover_reports",
+]
